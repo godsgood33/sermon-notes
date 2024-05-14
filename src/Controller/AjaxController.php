@@ -16,6 +16,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Uid\Uuid;
 
 class AjaxController extends AbstractController
 {
@@ -268,18 +269,15 @@ class AjaxController extends AbstractController
 
         if (!$note) {
             $note = new Note();
-            $note->setId($data->id);
+            $uuid = Uuid::fromString($data->id);
+            $note->setId($uuid);
         }
 
         $refs = json_decode(json_encode($data->refs), true);
 
         $series = $emi->getRepository(Series::class)->find($data->series);
         $speaker = $emi->getRepository(Speaker::class)->find($data->speaker);
-        $user = $emi->getRepository(User::class)->findBy(['email' => $data->user]);
-
-        if (is_array($user)) {
-            $user = $user[0];
-        }
+        $user = $this->getUser();
 
         $note->setUser($user)
              ->setTitle($data->title)

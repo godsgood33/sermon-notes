@@ -137,7 +137,6 @@ function validateNote() {
     const title = document.querySelector('#noteTitle');
     const id = document.querySelector('#noteId');
     const psg = document.querySelector('#passage');
-    const user = document.querySelector('#user');
 
     if (!isUuidV4Valid(id.value)) { return false; }
     if (!title.value.length) { return false; }
@@ -146,7 +145,6 @@ function validateNote() {
     if (!parseInt(series.value)) { return false; }
     if (!psg.value) { return false; }
     if (!note.value.length) { return false; }
-    if (!user.value) { return false; }
 
     return true;
 }
