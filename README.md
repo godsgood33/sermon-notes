@@ -1,3 +1,3 @@
 # Sermon Notes
 
-A program to
+A program to take sermon notes
