@@ -3,20 +3,10 @@ body {
     margin: 0;
 }
 
-.top-tab {
-    height: 50px;
-    width: 100%;
-}
-
 /* Style for hamburger menu */
 
 .fa-check {
     color: green;
-}
-
-.fa-bars:before,
-.fa-navicon:before {
-    padding: 3px;
 }
 
 .inner {
@@ -34,6 +24,16 @@ body {
 .ref-tab {
     width: 60px;
     padding-top: 65px !important;
+}
+
+.ref-tab ul {
+    margin: 0;
+    padding: 0;
+}
+
+.ref-tab ul li {
+    list-style: none;
+    list-style-type: none;
 }
 
 .tab {
@@ -65,16 +65,6 @@ body {
     background-color: #3e8e41 !important;
 }
 
-.ref-tab ul {
-    margin: 0;
-    padding: 0;
-}
-
-.ref-tab ul li {
-    list-style: none;
-    list-style-type: none;
-}
-
 .ref {
     width: 35%;
 }
@@ -91,6 +81,11 @@ body {
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
 }
 
+#ref {
+    padding: 5px;
+    font-size: 12pt;
+}
+
 #passage {
     width: 100px;
 }
@@ -105,57 +100,8 @@ body {
     width: 110px;
 }
 
-#noteSearch {
-    display: none;
-}
-
 #fields-container {
     display: none;
-}
-
-#show-hide-btn {}
-
-.button {
-    top: 10px;
-    right: 20px;
-    font-size: 16px;
-    cursor: pointer;
-    background-color: #4CAF50;
-    /* green */
-    color: #fff;
-    /* white */
-    border: none;
-    border-radius: 5px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.6);
-    padding: 5px 20px;
-    text-align: center;
-    text-decoration: none;
-    display: inline-block;
-    font-size: 16px;
-    margin: 4px 2px;
-    -webkit-transition: all 0.3s ease-out;
-    -moz-transition: all 0.3s ease-out;
-    transition: all 0.3s ease-out;
-
-    &:hover {
-        background-color: #3e8e41;
-        /* darker green */
-    }
-
-    &::before {
-        font-size: 16px;
-        cursor: pointer;
-    }
-}
-
-.button::before {
-    font-size: 16px;
-    cursor: pointer;
-    transition: transform 0.5s ease-in-out;
-}
-
-.button:hover::before {
-    transform: translateY(-10px);
 }
 
 #fields-container.show {
@@ -202,14 +148,6 @@ textarea#notes {
     padding: 0;
     list-style-type: none;
     list-style: none;
-}
-
-.noteListLinks {
-    cursor: pointer;
-    text-decoration: none;
-    color: purple;
-    font-weight: bold;
-    font-size: 16px;
 }
 
 div#refQuery {
