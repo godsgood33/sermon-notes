@@ -26,11 +26,9 @@ class DefaultController extends AbstractController
     {
         $this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
         $last4Notes = $emi->getRepository(Note::class)->getLast4Notes($user);
-        $uuid = Uuid::v4();
 
         return $this->render('default/home.html.twig', [
             'last4Notes' => $last4Notes,
-            'id' => $uuid,
             'isAdmin' => $this->isGranted('ROLE_ADMIN'),
         ]);
     }
