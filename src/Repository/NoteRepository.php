@@ -29,6 +29,22 @@ class NoteRepository extends ServiceEntityRepository
         return $ret;
     }
 
+    public function findNote(string $query, string $userId): array
+    {
+        $ret = $this->createQueryBuilder('n')
+            ->orderBy('n.date', 'DESC')
+            ->where('n.title LIKE :query')
+            ->orWhere('n.passage LIKE :query')
+            ->andWhere('n.user = :user')
+            ->setParameter('query', "%{$query}%")
+            ->setParameter('user', $userId)
+            ->setMaxResults(3)
+            ->getQuery()
+            ->getResult();
+
+        return $ret;
+    }
+
     //    /**
     //     * @return Note[] Returns an array of Note objects
     //     */
