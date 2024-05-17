@@ -1,0 +1,7 @@
+# config/production.yml
+
+framework:
+  name: sermon-notes
+  version: "1.0.0"
+  secret: "%kernel.secret%"
+  default_locale: "%locale%"
