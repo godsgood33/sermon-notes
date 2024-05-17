@@ -105,6 +105,7 @@ hgroup,
 menu,
 nav {
     display: block;
+    width: 250px;
 }
 
 body {
