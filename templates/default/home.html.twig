@@ -48,8 +48,8 @@
                             </tr>
                         </thead>
                         <tbody>
-                    {% for n in app.user.notes %}
-                    {{ n.toTableRow() | raw }}<br />
+                    {% for n in app.user.notes|reverse %}
+                    {{ n.toTableRow()|raw }}<br />
                     {% endfor %}
                         </tbody>
                     </table>
