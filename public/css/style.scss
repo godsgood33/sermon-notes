@@ -199,3 +199,16 @@ div#refQuery #search {
     width: 19.5%;
     display: inline-block;
 }
+
+#old-notes article p:first-child {
+    margin-bottom: 0 !important;
+    font-size: 10pt;
+}
+
+#old-notes article a {
+    font-size: 12pt;
+}
+
+#old-notes article p:last-child {
+    font-size: 12pt;
+}
