@@ -16,10 +16,11 @@ RUN apt-get update && \
     git \
     nano
 
-RUN docker-php-ext-configure gd --with-jpeg && \
-    docker-php-ext-configure zip && \
-    docker-php-ext-install \
-    pdo_sqlite \
+RUN docker-php-ext-configure gd --with-jpeg
+RUN docker-php-ext-configure zip
+
+RUN docker-php-ext-install \
+    #pdo_sqlite \
     zip \
     mbstring \
     exif \
@@ -42,8 +43,6 @@ COPY composer.lock composer.json ./
 RUN composer install --no-scripts --no-dev --optimize-autoloader
 
 COPY . .
-
-RUN bash install.sh
 
 EXPOSE 80
 
