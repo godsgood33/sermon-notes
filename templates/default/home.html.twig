@@ -10,7 +10,6 @@
 {% endblock %}
 
 {% block javascripts %}
-<script src='/js/data.js'></script>
 <script src='/js/script.js'></script>
 <script src="/theme/assets/js/jquery.min.js"></script>
 <script src='/theme/assets/js/jquery-ui.js'></script>
@@ -24,19 +23,19 @@
 {% block body %}
 <div id='wrapper'>
     <div id='main'>
-        <div class='inner' style='padding-left:0;'>
+        <div class='inner'>
             <section class='ref-tab'>
                 <ul id='ref-list'>
                 </ul>
             </section>
 
             <section class='ref'>
-                <h2 style='display:inline-block'>Reference</h2>
+                <h2>Reference</h2>
                 <div style='display:inline-block'>
                     <button onclick='increaseFont()'><i class='fa fa-plus'></i></button>&nbsp;
                     <button onclick='decreaseFont()'><i class='fa fa-minus'></i></button>
                 </div>
-                <div id="ref"></div>
+                <div id="ref" style='font-size:12pt;'></div>
                 <div id='note-list'>
                     <table>
                         <thead>
@@ -48,9 +47,9 @@
                             </tr>
                         </thead>
                         <tbody>
-                    {% for n in app.user.notes|reverse %}
-                    {{ n.toTableRow()|raw }}<br />
-                    {% endfor %}
+                        {% for n in reverseNoteSort %}
+                        {{ n.toTableRow()|raw }}
+                        {% endfor %}
                         </tbody>
                     </table>
                 </div>
@@ -59,7 +58,7 @@
             <section class="notes">
                 <div id='note-header-left'>
                     <h2>Notes</h2>
-                    <i id='save-check' class='fa fa-check' style='opacity:0;'></i>
+                    <i id='save-check' class='fa fa-check'></i>
                 </div>
                 <div id='note-header-right'>
                     <select id='template' onchange="retrieveTemplate('template','notes')">
@@ -68,8 +67,13 @@
                         <option value="{{ t.id }}">{{ t.name }}</option>
                         {% endfor %}
                     </select>&nbsp;
-                    <input type="button" id="previewBtn" class='button' value="Preview" onclick='previewNote()' />&nbsp;
-                    <input type='button' id='show-hide-btn' class='button' value='Show' onclick='toggleFields()' />
+                    <button id="previewBtn" class='button' onclick='previewNote()'>
+                        <i class='fa fa-eye'></i>
+                    </button>
+                    &nbsp;
+                    <button id='show-hide-btn' class='button' onclick='toggleFields()'>
+                        <i class='fa fa-table'></i>
+                    </button>
                 </div>
 
                 <div id='fields-container'>
@@ -117,9 +121,12 @@
         <option value='wsc'>Shorter Catechism</option>
         <option value='wlc'>Larger Catechism</option>
     </select>
-    <select id='referenceBook' style='display:none;'>
-    </select><br/>
-    <input type="text" id="search" placeholder="Search"><br />
+    <select id='referenceBook' onchange='filterBooks()'>
+    </select>
+    <span id='chapter-range' style='color:white;'></span>
+    <input type="text" id="referenceSearch" placeholder="Search" onkeyup='filterVerse()'>
+    <span id='verse-range' style='color:white;'></span>
+    <br />
     <button id="searchBtn" onclick="queryRef()">Search</button>
 </div>
 
