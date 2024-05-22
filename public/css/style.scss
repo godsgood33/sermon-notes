@@ -5,10 +5,6 @@ body {
 
 /* Style for hamburger menu */
 
-.fa-check {
-    color: green;
-}
-
 .inner {
     display: flex;
     flex-direction: row;
@@ -23,7 +19,7 @@ body {
 
 .ref-tab {
     width: 60px;
-    padding-top: 65px !important;
+    padding-top: 75px !important;
 }
 
 .ref-tab ul {
@@ -83,7 +79,6 @@ body {
 
 #ref {
     padding: 5px;
-    font-size: 12pt;
 }
 
 #passage {
@@ -121,6 +116,12 @@ textarea#notes {
 #notePreview {
     display: none;
     overflow-x: scroll;
+}
+
+#previewBtn.active,
+#show-hide-btn.active {
+    background-color: #f56a6a !important;
+    color: white !important;
 }
 
 #note-header-left {
@@ -191,7 +192,16 @@ div#refQuery #search {
     opacity: 0;
     text-align: right;
     font-size: 20pt;
-    margin-top: 15px;
+    margin-left: 15px;
+    color: green;
+}
+
+#save-check.saving {
+    color: orange;
+}
+
+#save-check.error {
+    color: red;
 }
 
 #fields-container input,
@@ -211,4 +221,20 @@ div#refQuery #search {
 
 #old-notes article p:last-child {
     font-size: 12pt;
+}
+
+.inner {
+    padding-left: 0;
+}
+
+.ref h2 {
+    display: inline-block;
+}
+
+#ref {
+    font-size: 12pt;
+}
+
+#referenceBook {
+    display: none;
 }
