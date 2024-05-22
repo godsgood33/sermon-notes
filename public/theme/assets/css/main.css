@@ -2233,7 +2233,7 @@ a.image:hover img {
 ol {
     list-style: decimal;
     margin: 0 0 2em 0;
-    padding-left: 1.25em;
+    padding-left: 1.5em;
 }
 
 ol li {
@@ -2244,10 +2244,6 @@ ul {
     list-style: disc;
     margin: 0 0 2em 0;
     padding-left: 1em;
-}
-
-ul li {
-    /*padding-left: 0.5em;*/
 }
 
 ul.alt {
@@ -3110,16 +3106,12 @@ button:disabled,
     #main>.inner {
         padding: 0 0 0 2em;
     }
-
-    #main>.inner>section {}
 }
 
 @media screen and (max-width: 1280px) {
     #main>.inner {
         padding: 0 0 0 2em;
     }
-
-    #main>.inner>section {}
 }
 
 @media screen and (max-width: 736px) {
@@ -3199,7 +3191,7 @@ button:disabled,
 }
 
 #sidebar>.inner {
-    padding: 2.22222em 2.22222em 2.44444em 2.22222em;
+    padding: 2.22em 2.22em 2.44em 2.22em;
     position: relative;
     width: 26em;
 }
@@ -3223,9 +3215,9 @@ button:disabled,
 #sidebar>.inner>.alt {
     background-color: #eff1f2;
     border-bottom: 0;
-    margin: -2.22222em 0 4.44444em -2.22222em;
-    padding: 2.22222em;
-    width: calc(100% + 4.44444em);
+    margin: -2.22em -2.33em 1.0em -2.22em;
+    padding: 2.22em;
+    width: calc(100% + 4.44em);
 }
 
 #sidebar .toggle {
@@ -3420,8 +3412,6 @@ button:disabled,
 }
 
 @media screen and (max-width: 736px) {
-    #header {}
-
     #header .logo {
         font-size: 1.25em;
         margin: 0;
