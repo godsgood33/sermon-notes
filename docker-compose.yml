@@ -4,10 +4,5 @@ services:
   sermon-notes:
     container_name: sermon-notes
     image: ryanprather/sermon-notes:latest
-    command:
-      - "php bin/console doctrine:migrations:migrate --no-interaction"
-      - "bash install.sh"
     ports:
       - 80:80
-    volumes:
-      - .:/var/www/html
