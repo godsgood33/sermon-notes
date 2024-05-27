@@ -7,42 +7,49 @@
     <body>
         <select id='references' onchange='retrieveReference(this)'>
             <option value=''>-- Select Reference --</option>
+            <option value='new'>-- Insert New --</option>
             <optgroup id='creeds' label='Creeds'>
                 {% for c in creeds %}
-                <option type='creed'>{{ c }}</option>
+                <option type='creed' value='{{ c.id }}'>{{ c.name }}</option>
                 {% endfor %}
             </optgroup>
             <optgroup id='belgic' label='Belgic Confession'>
                 {% for c in belgic %}
-                <option type='bc'>{{ c }}</option>
+                <option type='bc' value='{{ c.id }}'>{{ c.label }}</option>
                 {% endfor %}
             </optgroup>
             <optgroup id='heidelberg' label='Heidelberg Catechism'>
                 {% for c in heidelberg %}
-                <option type='hc'>{{ c }}</option>
+                <option type='hc' value='{{ c.id }}'>{{ c.label }}</option>
                 {% endfor %}
             </optgroup>
             <optgroup id='dort' label='Canons of Dort'>
                 {% for c in dort %}
-                <option type='cd'>{{ c }}</option>
+                <option type='cd' value='{{ c.id }}'>{{ c.label }}</option>
                 {% endfor %}
             </optgroup>
             <optgroup id='wcf' label='Westminster Confession of Faith'>
                 {% for c in wcf %}
-                <option type='wcf'>{{ c }}</option>
+                <option type='wcf' value='{{ c.id }}'>{{ c.label }}</option>
                 {% endfor %}
             </optgroup>
             <optgroup id='wsc' label='Westminster Short Catechism'>
                 {% for c in wsc %}
-                <option type='wsc'>{{ c }}</option>
+                <option type='wsc' value='{{ c.id }}'>{{ c.label }}</option>
                 {% endfor %}
             </optgroup>
             <optgroup id='wlc' label='Westminster Larger Catechism'>
                 {% for c in wlc %}
-                <option type='wlc'>{{ c }}</option>
+                <option type='wlc' value='{{ c.id }}'>{{ c.label }}</option>
                 {% endfor %}
             </optgroup>
-        </select>
+            <optgroup id='lbc' label='London Baptist Confession'>
+                {% for c in lbc %}
+                <option type='lbc' value='{{ c.id }}'>{{ c.label }}</option>
+                {% endfor %}
+            </optgroup>
+        </select>&nbsp;&nbsp;
+        <input type='text' name='name' id='refName' style='display:none;' />&nbsp;&nbsp;
         <button id='save' name='save' onclick='saveReference()'>Save</button>
         <a href='/index.php/home'>Back</a><br />
 
