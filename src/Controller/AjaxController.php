@@ -198,7 +198,7 @@ class AjaxController extends AbstractController
     {
         $res = new Response();
         $data = json_decode($req->getContent());
-        $ref = $emi->getRepository(Reference::class)->find($data->file);
+        $ref = $emi->getRepository(Reference::class)->find($data->id);
 
         if (!is_a($ref, Reference::class)) {
             $ref = new Reference();
@@ -243,6 +243,18 @@ class AjaxController extends AbstractController
         $data = json_decode($req->getContent());
         $note = $emi->getRepository(Note::class)->findNote($data->query, $user->getId()->toBinary());
         $res->setContent(json_encode($note));
+
+        return $res;
+    }
+
+    #[Route('/get-notes', name: 'app_get_notes')]
+    public function getNotes(EntityManagerInterface $emi): Response
+    {
+        /** @var User $user */
+        $user = $this->getUser();
+        $notes = $emi->getRepository(Note::class)->reverseNoteSort($user);
+        $res = new Response();
+        $res->setContent(json_encode(['data'=> $notes]));
 
         return $res;
     }
