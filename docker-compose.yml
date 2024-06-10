@@ -6,3 +6,5 @@ services:
     image: ryanprather/sermon-notes:latest
     ports:
       - 80:80
+    volumes:
+      - ./data:/data
