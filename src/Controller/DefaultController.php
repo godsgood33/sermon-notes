@@ -18,6 +18,9 @@ class DefaultController extends AbstractController
     #[Route('/', name: 'app_index')]
     public function index(): Response
     {
+        if ($this->isGranted('IS_AUTHENTICATED_FULLY')) {
+            return $this->redirect('/index.php/home');
+        }
         return $this->render('default/index.html.twig');
     }
 
@@ -33,6 +36,12 @@ class DefaultController extends AbstractController
             'reverseNoteSort' => $openNotes,
             'isAdmin' => $this->isGranted('ROLE_ADMIN'),
         ]);
+    }
+
+    #[Route('/cheat-sheet', name: 'app_cheat_sheet')]
+    public function cheatSheet(): Response
+    {
+        return $this->render('default/cheat-sheet.html.twig');
     }
 
     #[Route('/reference-editor', name: 'app_reference_editor')]
