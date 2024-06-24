@@ -169,6 +169,9 @@ class Note implements JsonSerializable
     {
         return "<a href='#' onclick=\"retrieveNote('{$this->id}')\">".
             $this->title.
+            "</a>&nbsp;".
+            "<a href='#' onclick=\"deleteNote('{$this->id}', this)\">".
+                "<i class='fas fa-trash-alt'></i>".
             "</a>".
             (
                 $this->recording ? "<br/>".
@@ -180,7 +183,7 @@ class Note implements JsonSerializable
 
     public function toTableRow(): string
     {
-        return "<tr>".
+        return "<tr data-id='row-{$this->id->toHex()}'>".
             "<td>{$this->toLink()}</td>".
             "<td>{$this->speaker->getName()}</td>".
             "<td>{$this->passage}</td>".

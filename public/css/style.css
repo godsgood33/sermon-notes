@@ -245,4 +245,9 @@ div#refQuery #referenceSearch {
   font-size: 8pt;
   color: blue;
   text-decoration: none;
+}
+
+.fas-trash-alt {
+  color: red;
+  cursor: pointer;
 }/*# sourceMappingURL=style.css.map */

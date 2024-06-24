@@ -332,7 +332,7 @@ class AjaxController extends AbstractController
         return $res;
     }
 
-    #[Route('/discard-note', name: 'app_discard_note', methods: ['POST'])]
+    #[Route('/delete-note', name: 'app_discard_note', methods: ['POST'])]
     public function discardNote(Request $req, EntityManagerInterface $emi): Response
     {
         $data = json_decode($req->getContent());
