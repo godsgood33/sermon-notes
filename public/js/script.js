@@ -4,11 +4,9 @@ var references = {};
 var tabs = [];
 let saved = false;
 let textDirty = false;
-let saveTimeout = 15000;
 var to = null;
 let controller;
 var BOOKS = {};
-let saveFailCounter = 0;
 
 $(function () {
     setHeight();
@@ -105,7 +103,7 @@ function setHeight() {
         });
     }
     if (!to) {
-        to = setTimeout(saveNote, saveTimeout);
+        to = setTimeout(saveNote, saveInterval);
     }
 }
 
@@ -181,7 +179,7 @@ function saveNote(event) {
 
     if (!textDirty || !validateNote()) {
         clearTimeout(to);
-        to = setTimeout(saveNote, saveTimeout);
+        to = setTimeout(saveNote, saveInterval);
         return;
     }
 
@@ -207,11 +205,12 @@ function saveNote(event) {
         contentType: 'application/json',
         data: JSON.stringify(note),
         dataType: 'json',
-        timeout: 5000
+        timeout: saveTimeout
     })
         .done(function (data) {
             if (data.msg == 'saved' && !saved) {
-                saveCheck.classList.remove('saving', 'error', 'fa-times', 'fa-check');
+                saveFailureCount = SAVE_FAILURE_LIMIT;
+                saveCheck.classList.remove('saving', 'error', 'fa-times-circle', 'fa-save');
                 showSave();
                 if (noteText == document.querySelector('#notes').value) {
                     saved = true;
@@ -225,21 +224,21 @@ function saveNote(event) {
             }
         })
         .fail(function (xhr, status, error) {
-            saveFailCounter++;
-            saveCheck.classList.remove('saving', 'fa-check');
-            saveCheck.classList.add('fa-times', 'error');
+            saveFailureCount--;
+            saveCheck.classList.remove('saving', 'fa-save');
+            saveCheck.classList.add('fa-times-circle', 'error');
             console.error(error);
         })
         .always(function (xhr, status) {
             if (status == 'timeout') {
-                saveCheck.classList.remove('saving', 'fa-check');
-                saveCheck.classList.add('error', 'fa-times');
+                saveCheck.classList.remove('saving', 'fa-save');
+                saveCheck.classList.add('error', 'fa-times-circle');
             }
             clearTimeout(to);
-            if (saveFailCounter < 5) {
-                to = setTimeout(saveNote, saveTimeout);
+            if (saveFailureCount > 0) {
+                to = setTimeout(saveNote, saveInterval);
             } else {
-                saveFailCounter = 0;
+                saveFailureCount = SAVE_FAILURE_LIMIT;
             }
         });
 }
@@ -268,8 +267,8 @@ function isUuidValid(uuid) {
 }
 
 function startSave() {
-    document.querySelector('#save-check').classList.remove('error', 'fa-times', 'fa-check');
-    document.querySelector('#save-check').classList.add('saving', 'fa-check');
+    document.querySelector('#save-check').classList.remove('error', 'fa-times-circle', 'fa-save');
+    document.querySelector('#save-check').classList.add('saving', 'fa-save');
     document.querySelector('#save-check').style.opacity = 1;
 }
 
@@ -283,7 +282,7 @@ function showSave() {
     if (saved) { return; }
 
     var checkmark = document.getElementById("save-check");
-    checkmark.classList.add('fa-check');
+    checkmark.classList.add('fa-save');
 
     // Schedule the animation to run every 1 second (which is equivalent to a 1-second delay between each iteration)
     var si = setInterval(function () {
