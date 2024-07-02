@@ -49,6 +49,9 @@ class DefaultController extends AbstractController
     {
         /** @var User $user */
         $user = $this->getUser();
+        if (!$user) {
+            return $this->redirectToRoute('app_login');
+        }
         $meta = $user->getMetaData();
         if (!$meta) {
             $meta = [
