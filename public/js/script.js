@@ -98,13 +98,13 @@ function setHeight() {
     tabs.style.height = (window.innerHeight - 13) + 'px';
 
     ref = document.querySelector('.ref');
-    ref.style.height = (window.innerHeight - 50) + 'px';
+    ref.style.height = (window.innerHeight - 60) + 'px';
 
     noteList = document.querySelector('#note-list');
-    noteList.style.height = (window.innerHeight - 50) + 'px';
+    noteList.style.height = (window.innerHeight - 60) + 'px';
 
     notes = document.querySelector('.notes');
-    notes.style.height = (window.innerHeight - 50) + 'px';
+    notes.style.height = (window.innerHeight - 60) + 'px';
 
     notePreview = document.querySelector('#notePreview');
     notePreview.style.height = (window.innerHeight - 50) + 'px';
@@ -437,7 +437,6 @@ function saveSpeaker(event) {
 
 /**
  * A description of the entire function.
- *
  */
 function newSeries() {
     if (document.querySelector('#series').value == 'new') {
@@ -737,6 +736,27 @@ function retrieveBooks() {
         for (var x in BOOKS.cd) {
             var newBook = document.createElement("option");
             newBook.text = BOOKS.cd[x];
+            bookList.appendChild(newBook);
+        }
+    } else if (selectedType == 'hc') {
+        var none = document.createElement("option");
+        none.value = '';
+        none.text = '-- Select --';
+        bookList.appendChild(none);
+        for (var x in BOOKS[selectedType]) {
+            var newBook = document.createElement("optgroup");
+            newBook.label = "Lord's Day " + (parseInt(x) + 1)
+            var ld = document.createElement("option");
+            ld.value = parseInt(x) + 1;
+            ld.text = "LD " + (parseInt(x) + 1) + " All";
+            newBook.appendChild(ld);
+
+            for (var y in BOOKS[selectedType][x]) {
+                var question = document.createElement("option");
+                question.value = y;
+                question.text = "HC" + BOOKS[selectedType][x][y];
+                newBook.appendChild(question);
+            }
             bookList.appendChild(newBook);
         }
     } else if (selectedType == 'note') {
