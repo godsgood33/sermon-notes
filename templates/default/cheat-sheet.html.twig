@@ -3,20 +3,20 @@
 {% block title %}Markdown Cheat Sheet{% endblock %}
 
 {% block stylesheets %}
-<link href="/theme/assets/css/main.css" rel="stylesheet" />
-<link href='/theme/assets/css/jquery-ui.theme.css' rel='stylesheet' />
-<link href='/theme/assets/css/jquery-ui.structure.css' rel='stylesheet' />
-<link href='/css/style.css' rel='stylesheet' />
+<link href="{{ asset('css/main.css') }}" rel="stylesheet" />
+<link href='{{ asset('css/jquery-ui.theme.css') }}' rel='stylesheet' />
+<link href='{{ asset('css/jquery-ui.structure.css') }}' rel='stylesheet' />
+<link href='{{ asset('css/style.css') }}' rel='stylesheet' />
 <link href='//cdn.datatables.net/2.0.8/css/dataTables.dataTables.min.css' rel='stylesheet' />
 {% endblock %}
 
 {% block javascripts %}
-<script src="/theme/assets/js/jquery.min.js"></script>
-<script src='/theme/assets/js/jquery-ui.js'></script>
-<script src="/theme/assets/js/browser.min.js"></script>
-<script src="/theme/assets/js/breakpoints.min.js"></script>
-<script src="/theme/assets/js/util.js"></script>
-<script src="/theme/assets/js/main.js"></script>
+<script src="{{ asset('js/jquery.min.js') }}"></script>
+<script src='{{ asset('js/jquery-ui.js') }}'></script>
+<script src="{{ asset('js/browser.min.js') }}"></script>
+<script src="{{ asset('js/breakpoints.min.js') }}"></script>
+<script src="{{ asset('js/util.js') }}"></script>
+<script src="{{ asset('js/main.js') }}"></script>
 <script src='//momentjs.com/downloads/moment-with-locales.js'></script>
 <script src="//cdnjs.cloudflare.com/ajax/libs/markdown-it/13.0.2/markdown-it.min.js" integrity="sha512-ohlWmsCxOu0bph1om5eDL0jm/83eH09fvqLDhiEdiqfDeJbEvz4FSbeY0gLJSVJwQAp0laRhTXbUQG+ZUuifUQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src='//cdn.datatables.net/2.0.8/js/dataTables.min.js'></script>
