@@ -20,6 +20,11 @@
             <textarea id='template_value' name='template' wrap='hard' cols=100 rows=45></textarea>
         </form>
 
-        <script src='/js/script.js'></script>
+        <script src='{{ asset("js/script.js") }}'></script>
+        <script type='module'>
+            import {retrieveTemplate, saveTemplate} from "{{ asset('js/template.js') }}";
+            window.retrieveTemplate = retrieveTemplate;
+            window.saveTemplate = saveTemplate;
+        </script>
     </body>
 </html>

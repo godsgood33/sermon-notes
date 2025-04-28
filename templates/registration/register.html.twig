@@ -3,17 +3,17 @@
 {% block title %}Register{% endblock %}
 
 {% block stylesheets %}
-<link href='/theme/assets/css/register.css' rel='stylesheet'/>
-<link href="/theme/assets/css/main.css" rel="stylesheet" />
+<link href="{{ asset('css/register.css') }}" rel='stylesheet'/>
+<link href="{{ asset('css/main.css') }}" rel="stylesheet" />
 {% endblock %}
 
 {% block javascripts %}
-<script src="/theme/assets/js/register.js"></script>
-<script src="/theme/assets/js/jquery.min.js"></script>
-<script src="/theme/assets/js/browser.min.js"></script>
-<script src="/theme/assets/js/breakpoints.min.js"></script>
-<script src="/theme/assets/js/util.js"></script>
-<script src="/theme/assets/js/main.js"></script>
+<script src="{{ asset('js/register.js') }}"></script>
+<script src="{{ asset('js/jquery.min.js') }}"></script>
+<script src="{{ asset('js/browser.min.js') }}"></script>
+<script src="{{ asset('js/breakpoints.min.js') }}"></script>
+<script src="{{ asset('js/util.js') }}"></script>
+<script src="{{ asset('js/main.js') }}"></script>
 {% endblock %}
 
 {% block body %}
@@ -33,7 +33,7 @@
             label: 'Password'
         }) }}
 
-        <button type='submit' class='btn'>Register</button>
+        <button type='submit' class='btn' id='register-btn'>Register</button>
     {{ form_end(registrationForm) }}
 <!--
     <form action="/register" method="post" id='registration-form'>
