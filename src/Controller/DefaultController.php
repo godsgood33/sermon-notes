@@ -32,7 +32,7 @@ class DefaultController extends AbstractController
         $meta = $user->getMetaData();
 
         return $this->render('default/home.html.twig', [
-            'onLoad' => 'setHeight()',
+            //'onLoad' => 'initHome()',
             'last4Notes' => $last4Notes,
             'reverseNoteSort' => $openNotes,
             'isAdmin' => $this->isGranted('ROLE_ADMIN'),
