@@ -1,6 +1,9 @@
 #!/bin/bash
 
-rm -rf .env*
+if [ ! -f /var/www/html/.env ]; then
+    exit 0
+fi
+
 
 echo "APP_ENV=prod" > .env
 echo "APP_DEBUG=0" >> .env
