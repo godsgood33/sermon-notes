@@ -3,7 +3,7 @@ const nameInput = document.getElementById("name");
 const emailInput = document.getElementById("emailAddress");
 const passwordInput = document.getElementById("password");
 const confirmPasswordInput = document.getElementById("confirmPassword");
-const csrfToken = document.getElementById("csrfToken").value;
+const csrfToken = document.getElementById("registration_form__token").value;
 
 // Add event listeners to the form
 const registerBtn = document.querySelector("#register-btn");
