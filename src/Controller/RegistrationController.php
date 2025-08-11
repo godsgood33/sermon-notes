@@ -50,6 +50,9 @@ class RegistrationController extends AbstractController
 
             return $this->redirectToRoute('app_home');
         }
+        else {
+            dd($form);
+        }
 
         return $this->render('registration/register.html.twig', [
             'registrationForm' => $form,
