@@ -115,7 +115,7 @@ let saveFailureCount = {{ meta.saveFailureCount }};
                     <select id="speaker" onchange='newSpeaker()'>
                         <option value=0>-- Speaker --</option>
                         <option value='new'>New Speaker</option>
-                        {% for s in app.user.speakers %}
+                        {% for s in speakers %}
                         <option value='{{ s.id }}'>{{ s.name }}</option>
                         {% endfor %}
                     </select>
@@ -123,7 +123,7 @@ let saveFailureCount = {{ meta.saveFailureCount }};
                     <select id="series" onchange='newSeries()'>
                         <option value=0>-- Series --</option>
                         <option value='new'>New Series</option>
-                        {% for s in app.user.series %}
+                        {% for s in series %}
                         <option value='{{ s.id }}'>{{ s.name }}</option>
                         {% endfor %}
                     </select>
