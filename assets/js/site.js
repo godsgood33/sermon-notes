@@ -58,7 +58,7 @@ export function setEventListeners() {
     document.querySelector('#notes').addEventListener('keyup', function (event) {
         let key = event.keyCode;
 
-        if (key >= 48 && key <= 90 || key >= 96 && key <= 111 || key >= 186 && key <= 222) {
+        if (key == 8 || key >= 48 && key <= 90 || key >= 96 && key <= 111 || key >= 186 && key <= 222) {
             textDirty = true;
             document.querySelector('#note-header-left h2').classList.add('dirty');
         }
