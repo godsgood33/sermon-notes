@@ -49,7 +49,7 @@ COPY data/data.db /data/data.db
 
 RUN mkdir /var/www/html/var/cache
 RUN mkdir /var/www/html/var/log
-RUN symfony console asset-map:compile
+#RUN symfony console asset-map:compile
 
 RUN chown -R 33:33 /var/www/html /data
 RUN chmod -R 755 /var/www/html /data
