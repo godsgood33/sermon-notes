@@ -5,6 +5,6 @@ services:
     ports:
       - 80:80
     volumes:
-      - $PWD/data:/data
-      - $PWD/.env:/var/www/html/.env
+      - ${PWD}/data:/data
+      - ${PWD}/.env:/var/www/html/.env
     restart: unless-stopped
