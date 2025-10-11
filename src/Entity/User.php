@@ -11,6 +11,7 @@ use Symfony\Bridge\Doctrine\Types\UuidType;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Uid\Uuid;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: UserRepository::class)]
 #[ORM\UniqueConstraint(name: 'UNIQ_IDENTIFIER_EMAIL', fields: ['email'])]
@@ -23,6 +24,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, JsonSer
     private ?Uuid $id = null;
 
     #[ORM\Column(length: 180)]
+    #[Assert\Email(
+        message: 'The email {{ value }} is not a valid email.',
+    )]
     private ?string $email = null;
 
     /**
@@ -64,6 +68,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, JsonSer
     #[ORM\OneToMany(targetEntity: Note::class, mappedBy: 'user')]
     private Collection $notes;
 
+    #[ORM\Column(nullable: true)]
+    private ?array $metaData = null;
+
     public function __construct()
     {
         $this->series = new ArrayCollection();
@@ -75,6 +82,11 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, JsonSer
     public function getId(): ?Uuid
     {
         return $this->id;
+    }
+
+    public function getHexId(): string
+    {
+        return $this->id->toHex();
     }
 
     public function setId(?Uuid $id): static
@@ -298,5 +310,17 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, JsonSer
             'email' => $this->email,
             'name' => $this->name,
         ];
+    }
+
+    public function getMetaData(): ?array
+    {
+        return $this->metaData;
+    }
+
+    public function setMetaData(?array $metaData): static
+    {
+        $this->metaData = $metaData;
+
+        return $this;
     }
 }

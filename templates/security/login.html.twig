@@ -3,17 +3,17 @@
 {% block title %}Login{% endblock %}
 
 {% block stylesheets %}
-<link href='/theme/assets/css/login.css' rel='stylesheet'/>
-<link href="/theme/assets/css/main.css" rel="stylesheet" />
+<link href='{{ asset('css/login.css') }}' rel='stylesheet'/>
+<link href="{{ asset('css/main.css') }}" rel="stylesheet" />
 {% endblock %}
 
 {% block javascripts %}
-<script src="/theme/assets/js/login.js"></script>
-<script src="/theme/assets/js/jquery.min.js"></script>
-<script src="/theme/assets/js/browser.min.js"></script>
-<script src="/theme/assets/js/breakpoints.min.js"></script>
-<script src="/theme/assets/js/util.js"></script>
-<script src="/theme/assets/js/main.js"></script>
+<script src="{{ asset('js/login.js') }}"></script>
+<script src="{{ asset('js/jquery.min.js') }}"></script>
+<script src="{{ asset('js/browser.min.js') }}"></script>
+<script src="{{ asset('js/breakpoints.min.js') }}"></script>
+<script src="{{ asset('js/util.js') }}"></script>
+<script src="{{ asset('js/main.js') }}"></script>
 {% endblock %}
 
 {% block body %}

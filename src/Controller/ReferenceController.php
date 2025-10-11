@@ -3,7 +3,9 @@
 namespace App\Controller;
 
 use App\Entity\Bible;
+use App\Entity\Note;
 use App\Entity\Reference;
+use App\Entity\User;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
@@ -39,7 +41,7 @@ class ReferenceController extends AbstractController
 
             $bible = self::$emi->getRepository(Bible::class)->findRange($bible, [$passage_start, $passage_end]);
             $passage = "{$passage_start}-{$passage_end}";
-            $label = "{$bible[0]->getLabel()}\n{$bible[0]->getChapter()}:{$passage}";
+            $label = "{$bible[0]->getLabel()}\n{$bible[0]->getChapter()}\n{$passage}";
         } elseif (is_int($passage)) {
             $bible = self::$emi->getRepository(Bible::class)->findBy(['book' => $book, 'chapter' => $chapter, 'verse' => $passage]);
             $label = "{$bible[0]->getLabel()}\n{$bible[0]->getChapter()}:{$passage}";
@@ -50,9 +52,9 @@ class ReferenceController extends AbstractController
             $passage = null;
         }
 
-        if(is_array($bible)) {
+        if (is_array($bible)) {
             $text = [];
-            foreach($bible as $b) {
+            foreach ($bible as $b) {
                 $text[] = "{$b->getVerse()}. {$b->getContent()}";
             }
         } else {
@@ -91,15 +93,16 @@ class ReferenceController extends AbstractController
      *
      * @param Reference $ref
      *
-     * @return Reference
+     * @return Reference|array
      */
-    public static function retrieveHC($ref): Reference
+    public static function retrieveHC(Reference $ref): Reference|array
     {
-        $r = self::$emi->getRepository(Reference::class)->findBy(['type' => 'hc', 'ndx' => $ref->getNdx()]);
+        $r = self::$emi->getRepository(Reference::class)->findHeidelberg($ref->getLabel());
+        
         if (!$r) {
             return new Reference();
         }
-        return $r[0];
+        return $r;
     }
 
     /**
@@ -112,7 +115,7 @@ class ReferenceController extends AbstractController
     public static function retrieveBC($ref): Reference
     {
         $r = self::$emi->getRepository(Reference::class)->findBy(['type' => 'belgic', 'ndx' => $ref->getNdx()]);
-        if(!$r) {
+        if (!$r) {
             return new Reference();
         }
         return $r[0];
@@ -144,6 +147,9 @@ class ReferenceController extends AbstractController
     public static function retrieveWSC($ref): Reference
     {
         $r = self::$emi->getRepository(Reference::class)->findBy(['type' => $ref->getType(), 'ndx' => $ref->getNdx()]);
+        if (!$r) {
+            return new Reference();
+        }
         return $r[0];
     }
 
@@ -157,6 +163,9 @@ class ReferenceController extends AbstractController
     public static function retrieveWLC($ref): Reference
     {
         $r = self::$emi->getRepository(Reference::class)->findBy(['type' => $ref->getType(), 'ndx' => $ref->getNdx()]);
+        if (!$r) {
+            return new Reference();
+        }
         return $r[0];
     }
 
@@ -170,6 +179,79 @@ class ReferenceController extends AbstractController
     public static function retrieveWCF($ref): Reference
     {
         $r = self::$emi->getRepository(Reference::class)->findBy(['type' => $ref->getType(), 'ndx' => $ref->getNdx()]);
+        if (!$r) {
+            return new Reference();
+        }
         return $r[0];
+    }
+
+    public static function retrieveLBC($ref): Reference
+    {
+        $r = self::$emi->getRepository(Reference::class)->findBy(['type' => 'lbc', 'ndx' => $ref->getNdx()]);
+        if (!$r) {
+            return new Reference();
+        }
+        return $r[0];
+    }
+
+    public static function retrieveAGC($ref): Reference
+    {
+        $r = self::$emi->getRepository(Reference::class)->findBy(['type' => 'agc', 'ndx' => $ref->getNdx()]);
+        if (!$r) {
+            return new Reference();
+        }
+        return $r[0];
+    }
+
+    public static function retrieve39a($ref): Reference
+    {
+        $r = self::$emi->getRepository(Reference::class)->findBy(['type' => '39a', 'ndx' => $ref->getNdx()]);
+        if (!$r) {
+            return new Reference();
+        }
+        return $r[0];
+    }
+
+    public static function retrieve1HC($ref): Reference
+    {
+        $r = self::$emi->getRepository(Reference::class)->findBy(['type' => '1hc', 'ndx' => $ref->getNdx()]);
+        if (!$r) {
+            return new Reference();
+        }
+        return $r[0];
+    }
+
+    public static function retrieve2HC($ref): Reference
+    {
+        $r = self::$emi->getRepository(Reference::class)->findBy(['type' => '2hc', 'ndx' => $ref->getNdx()]);
+        if (!$r) {
+            return new Reference();
+        }
+        return $r[0];
+    }
+
+    public static function retrieveSD($ref): Reference
+    {
+        $r = self::$emi->getRepository(Reference::class)->findBy(['type' => 'sd', 'ndx' => $ref->getNdx()]);
+        if (!$r) {
+            return new Reference();
+        }
+        return $r[0];
+    }
+
+    public static function retrieveNote(?User $user): array
+    {
+        $notes = self::$emi->getRepository(Note::class)->findBy(['user' => $user], ['date' => 'DESC']);
+        return $notes;
+    }
+
+    #[Route('/reference/{type}', name: 'app_reference_by_type', methods: ['GET'])]
+    public function retrieveReferenceByType(string $type, EntityManagerInterface $emi): Response
+    {
+        $res = new Response();
+        $data = $emi->getRepository(Reference::class)->findByType($type);
+
+        $res->setContent(json_encode($data));
+        return $res;
     }
 }

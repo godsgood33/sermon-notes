@@ -13,26 +13,26 @@
         <nav id="menu">
             <header class="major">
                 {% if app.user %}
-                <h3>Welcome {{ app.user.name }}</h3>
-                <a href='/index.php/logout'>Logout</a>
+                <h3>Welcome <a href='/profile' style='text-decoration:underline;'>{{ app.user.name }}</a></h3>
+                <a href='/logout'>Logout</a>
                 {% endif %}
             </header>
             <ul>
                 {% if app.user %}
-                <li><a href='/index.php/home'>Home</a></li>
+                <li><a href='/home'>Home</a></li>
                 <li><a href="#" onclick='newNote()'>New Note</a></li>
                 <li><a href='#' onclick='openNote()'>Open Note</a></li>
                 <li><a href="#" onclick="saveNote()">Save Note</a></li>
-                <li><a href='#' onclick='discardNote()'>Delete Note</a></li>
                 {% if isAdmin is defined and isAdmin %}
-                <li><a href='/index.php/reference-editor'>Reference Editor</a></li>
+                <li><a href='/reference-editor'>Reference Editor</a></li>
                 {% endif %}
                 <li><a href='#' onclick="openRef()">Open Reference</a></li>
-                <li><a href='/index.php/template-editor'>Template Editor</a></li>
+                <li><a href='/template-editor'>Template Editor</a></li>
+                <li><a href='/cheat-sheet' target='_blank'>Markdown Cheat Sheet</a></li>
                 {% else %}
-                <li><a href="/index.php/">Home</a></li>
-                <li><a href='/index.php/register'>Register</a></li>
-                <li><a href='/index.php/login'>Login</a></li>
+                <li><a href="/">Home</a></li>
+                <li><a href='/register'>Register</a></li>
+                <li><a href='/login'>Login</a></li>
                 {% endif %}
             </ul>
         </nav>

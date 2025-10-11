@@ -3,17 +3,17 @@
 {% block title %}Register{% endblock %}
 
 {% block stylesheets %}
-<link href='/theme/assets/css/register.css' rel='stylesheet'/>
-<link href="/theme/assets/css/main.css" rel="stylesheet" />
+<link href="{{ asset('css/register.css') }}" rel='stylesheet'/>
+<link href="{{ asset('css/main.css') }}" rel="stylesheet" />
 {% endblock %}
 
 {% block javascripts %}
-<script src="/theme/assets/js/register.js"></script>
-<script src="/theme/assets/js/jquery.min.js"></script>
-<script src="/theme/assets/js/browser.min.js"></script>
-<script src="/theme/assets/js/breakpoints.min.js"></script>
-<script src="/theme/assets/js/util.js"></script>
-<script src="/theme/assets/js/main.js"></script>
+<script src="{{ asset('js/register.js') }}"></script>
+<script src="{{ asset('js/jquery.min.js') }}"></script>
+<script src="{{ asset('js/browser.min.js') }}"></script>
+<script src="{{ asset('js/breakpoints.min.js') }}"></script>
+<script src="{{ asset('js/util.js') }}"></script>
+<script src="{{ asset('js/main.js') }}"></script>
 {% endblock %}
 
 {% block body %}
@@ -27,41 +27,19 @@
     {{ form_errors(registrationForm) }}
 
     {{ form_start(registrationForm) }}
-        {{ form_row(registrationForm.name) }}
-        {{ form_row(registrationForm.email) }}
+        <label for='registration_form_name' class='form-label'>Name</label>
+        <input type='text' name='{{ field_name(registrationForm.name) }}' id='registration_form_name' class='form-control' required='required'/>
+
+        <label for='registration_form_email' class='form-label'>Email</label>
+        <input type='text' name='{{ field_name(registrationForm.email) }}' id='registration_form_email' class='form-control' required='required'/>
+
+
         {{ form_row(registrationForm.plainPassword, {
             label: 'Password'
         }) }}
 
-        <button type='submit' class='btn'>Register</button>
+        <button type='submit' class='btn' id='register-btn'>Register</button>
     {{ form_end(registrationForm) }}
-<!--
-    <form action="/index.php/register" method="post" id='registration-form'>
-        <input type="hidden" name="_csrf_token" id="csrfToken"
-            value="{{ csrf_token('authenticate') }}"
-        >
-        <fieldset>
-            <legend>Login Information</legend>
-            <div class="input-container">
-                <label for="name">Name:</label>
-                <input type="text" id="name" name="name" required>
-            </div>
-            <div class="input-container">
-                <label for="emailAddress">Email Address:</label>
-                <input type="email" id="emailAddress" name="email" required>
-            </div>
-            <div class="input-container">
-                <label for="password">Password:</label>
-                <input type="password" id="password" name="plainPassword" required>
-            </div>
-            <div class="input-container">
-                <label for="confirmPassword">Confirm Password:</label>
-                <input type="password" id="confirmPassword" name="confirmPassword" required>
-            </div>
-        </fieldset>
-        <button id='register-btn'>Register</button>
-        <input type="submit" value="Register" />
-    </form>-->
 </div>
 
 {% endblock %}

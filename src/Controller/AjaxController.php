@@ -4,6 +4,7 @@ namespace App\Controller;
 
 use DateTime;
 
+use Parsedown;
 use App\Entity\Reference;
 use App\Entity\Template;
 use App\Entity\User;
@@ -11,10 +12,16 @@ use App\Entity\Bible;
 use App\Entity\Speaker;
 use App\Entity\Series;
 use App\Entity\Note;
+use App\Entity\SharedNote;
+use App\Utils\Utils;
+use Doctrine\DBAL\Exception\ReadOnlyException;
 use Doctrine\ORM\EntityManagerInterface;
+use Exception;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Mailer\MailerInterface;
+use Symfony\Component\Mime\Address;
 use Symfony\Component\Routing\Attribute\Route;
 
 class AjaxController extends AbstractController
@@ -49,7 +56,7 @@ class AjaxController extends AbstractController
 
         $user = $this->getUser();
 
-        if($template_id) {
+        if ($template_id) {
             $template = $emi->getRepository(Template::class)->find($template_id);
             $template->setName($template_name);
             $template->setContent($template_value);
@@ -161,11 +168,16 @@ class AjaxController extends AbstractController
 
         $ref = new Reference();
         $ref->setType($data->type);
-        if(is_numeric($data->book)) {
+        if (is_numeric($data->book)) {
             $ref->setNdx($data->book);
+        } elseif ($data->type == 'ld' || $data->type == 'hc') {
+            $type = substr($data->book, 0, 2);
+            $ref->setType($type);
+            $ref->setLabel($data->book);
         }
 
         ReferenceController::$emi = $emi;
+        $user = $this->getUser();
 
         $ret = match(strtolower($data->type)) {
             'bible' => ReferenceController::retrieveBible("{$data->book} {$search}"),
@@ -175,16 +187,37 @@ class AjaxController extends AbstractController
             'wcf' => ReferenceController::retrieveWCF($ref),
             'wsc' => ReferenceController::retrieveWSC($ref),
             'wlc' => ReferenceController::retrieveWLC($ref),
-            'creed' => ReferenceController::retrieveCreed($data->book)
+            'lbc' => ReferenceController::retrieveLBC($ref),
+            'creed' => ReferenceController::retrieveCreed($data->book),
+            '39a' => ReferenceController::retrieve39a($ref),
+            '1hc' => ReferenceController::retrieve1HC($ref),
+            '2hc' => ReferenceController::retrieve2HC($ref),
+            'sd' => ReferenceController::retrieveSD($ref),
+            'agc' => ReferenceController::retrieveAGC($ref),
+            'note' => ReferenceController::retrieveNote($user)
         };
 
-        if (!is_a($ret, Reference::class)) {
-            $ret = new Reference();
+        $ref = new Reference();
+
+        if (is_a($ret, Reference::class)) {
+            $ref = $ret;
+        }
+
+        if ($data->type == 'hc' && is_array($ret)) {
+            $ref->setLabel(
+                substr($ret[0]->getLabel(), 0, strpos($ret[0]->getLabel(), '-'))
+            );
+
+            $content = null;
+            foreach ($ret as $row) {
+                $content .= $row->getContent().PHP_EOL.PHP_EOL;
+            }
+            $ref->setContent($content);
         }
 
         $res->setContent(json_encode([
-            'text' => $ret->getContent(),
-            'title' => "{$ret->getLabel()}",
+            'text' => $ref->getContent(),
+            'title' => $ref->getLabel(),
         ]));
 
         return $res;
@@ -195,19 +228,12 @@ class AjaxController extends AbstractController
     {
         $res = new Response();
         $data = json_decode($req->getContent());
-        $ret = match ($data->type) {
-            'creed' => '/Creeds/',
-            'bc' => '/Belgic/',
-            'hc' => '/Heidelberg/',
-            'cd' => '/Dort/',
-            'wcf' => '/Westminster/Confessions/',
-            'wsc' => '/Westminster/Shorter Catechism/',
-            'wlc' => '/Westminster/Larger Catechism/'
-        };
+        $ref = $emi->getRepository(Reference::class)->find($data->id);
 
-        $fc = file_get_contents(dirname(dirname(__DIR__))."/references{$ret}{$data->file}");
-
-        $res->setContent(json_encode(['text' => $fc]));
+        if (!is_a($ref, Reference::class)) {
+            $ref = new Reference();
+        }
+        $res->setContent(json_encode(['text' => $ref->getContent()]));
 
         return $res;
     }
@@ -217,22 +243,13 @@ class AjaxController extends AbstractController
     {
         $res = new Response();
         $data = json_decode($req->getContent());
-        $path = match($data->type) {
-            'creed' => 'Creeds',
-            'bc' => 'Belgic',
-            'hc' => 'Heidelberg',
-            'cd' => 'Dort',
-            'wcf' => 'Westminster/Confessions',
-            'wsc' => 'Westminster/Shorter Catechism',
-            'wlc' => 'Westminster/Larger Catechism'
-        };
+        $ref = $emi->getRepository(Reference::class)->find($data->refId);
 
-        $ret = file_put_contents(dirname(dirname(__DIR__))."/references/{$path}/{$data->file}", $data->text);
-
-        if($ret !== false) {
-            $res->setContent(json_encode(['msg' => 'File Saved']));
-        } else {
-            $res->setContent(json_encode(['msg' => 'Failed to save file']));
+        if ($ref) {
+            $ref->setContent($data->text);
+            $emi->persist($ref);
+            $emi->flush();
+            $res = $this->json(['msg' => 'Reference updated.']);
         }
 
         return $res;
@@ -247,6 +264,18 @@ class AjaxController extends AbstractController
         $data = json_decode($req->getContent());
         $note = $emi->getRepository(Note::class)->findNote($data->query, $user->getId()->toBinary());
         $res->setContent(json_encode($note));
+
+        return $res;
+    }
+
+    #[Route('/get-notes', name: 'app_get_notes')]
+    public function getNotes(EntityManagerInterface $emi): Response
+    {
+        /** @var User $user */
+        $user = $this->getUser();
+        $notes = $emi->getRepository(Note::class)->reverseNoteSort($user);
+        $res = new Response();
+        $res->setContent(json_encode(['data'=> $notes]));
 
         return $res;
     }
@@ -274,6 +303,10 @@ class AjaxController extends AbstractController
             if (is_array($note) && count($note) > 0) {
                 /** @var Note $note */
                 $note = $note[0];
+            } else {
+                $note = new Note();
+                $newNote = true;
+                $note->setUser($this->getUser());
             }
         } else {
             $note = new Note();
@@ -293,6 +326,7 @@ class AjaxController extends AbstractController
              ->setSpeaker($speaker)
              ->setText($data->note)
              ->setPassage($data->passage)
+             ->setRecording($data->recording)
              ->setRefs($refs);
 
         $emi->persist($note);
@@ -308,7 +342,7 @@ class AjaxController extends AbstractController
         return $res;
     }
 
-    #[Route('/discard-note', name: 'app_discard_note', methods: ['POST'])]
+    #[Route('/delete-note', name: 'app_discard_note', methods: ['POST'])]
     public function discardNote(Request $req, EntityManagerInterface $emi): Response
     {
         $data = json_decode($req->getContent());
@@ -318,6 +352,61 @@ class AjaxController extends AbstractController
         $res = new Response();
         $res->setContent(json_encode([
             'msg' => 'deleted'
+        ]));
+
+        return $res;
+    }
+
+    #[Route('/share-note', name: 'app_share_note', methods: ['POST'])]
+    public function shareNote(Request $req, EntityManagerInterface $emi, MailerInterface $mailer): Response
+    {
+        $data = json_decode($req->getContent());
+        $note = $emi->getRepository(Note::class)->find($data->id);
+        /** @var User $user */
+        $user = $this->getUser();
+        $shared = $emi->getRepository(User::class)->findBy(['email' => $data->email]);
+        $email = $data->email;
+        $isRegistered = false;
+
+        if (!$note) {
+            $res = new Response();
+            $res->setContent(json_encode([
+                'msg' => 'Note Not Found'
+            ]));
+        }
+
+        if (is_array($shared) && count($shared) > 0) {
+            $ns = new SharedNote();
+            $ns->setNote($note)
+               ->setOwnerId($user->getId())
+               ->setSharedUserId($shared[0]->getId());
+            $emi->persist($ns);
+            $emi->flush();
+
+            $email = $shared[0]->getEmail();
+            $isRegistered = true;
+        }
+
+        $Parsedown = new Parsedown();
+
+        $util = new Utils();
+        $util->sendEmail(
+            $mailer,
+            new Address('ryan@rkprather.com', 'Sermon Notes'),
+            new Address($email),
+            'Note Shared',
+            $this->renderView('emails/note-shared.html.twig', [
+                'note' => $note,
+                'owner' => $user,
+                'isRegistered' => $isRegistered,
+                'formattedText' => $Parsedown->text($note->getText()),
+                'domain' => $_ENV['DOMAIN'],
+            ])
+        );
+
+        $res = new Response();
+        $res->setContent(json_encode([
+            'msg' => 'shared'
         ]));
 
         return $res;
@@ -350,7 +439,7 @@ class AjaxController extends AbstractController
 
         if (is_array($ret)) {
             $text = null;
-            foreach($ret as $b) {
+            foreach ($ret as $b) {
                 $text .= "{$b->getVerse()}. {$b->getContent()}".PHP_EOL;
             }
             $bible->setContent($text);
@@ -360,6 +449,58 @@ class AjaxController extends AbstractController
 
         $res = new Response();
         $res->setContent($bible->getContent());
+
+        return $res;
+    }
+
+    #[Route('/save-settings', name: 'app_save_settings', methods: ['POST'])]
+    public function saveSettings(Request $req, EntityManagerInterface $emi): Response
+    {
+        $data = json_decode($req->getContent());
+        /** @var User $user */
+        $user = $this->getUser();
+
+        if (!$user) {
+            return new Response(json_encode([
+                'msg' => 'No User'
+            ]));
+        }
+
+        if (!$data->saveInterval) {
+            $data->saveInterval = 15;
+        }
+
+        if (!$data->saveReferences) {
+            $data->saveReferences = true;
+        }
+
+        if (!$data->noteTextSize) {
+            $data->noteTextSize = 12;
+        }
+
+        if (!$data->trackSaveSize) {
+            $data->trackSaveSize = false;
+        }
+
+        try {
+            $meta = $user->getMetaData();
+            $meta['saveInterval'] = $data->saveInterval;
+            $meta['saveReferences'] = $data->saveReferences;
+            $meta['noteTextSize'] = $data->noteTextSize;
+            $meta['trackSaveSize'] = $data->trackSaveSize;
+            $meta['saveTimeout'] = $data->saveTimeout;
+            $meta['save-failure-count'] = $data->saveFailureCount;
+            $user->setMetaData($meta);
+            $emi->persist($user);
+            $emi->flush();
+        } catch (ReadOnlyException $e) {
+            return new Response('Read Only '.$_ENV['DATABASE_URL'], 403);
+        }
+
+        $res = new Response();
+        $res->setContent(json_encode([
+            'msg' => 'Settings Saved'
+        ]));
 
         return $res;
     }

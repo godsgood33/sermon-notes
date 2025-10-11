@@ -2,51 +2,40 @@
 <html>
     <head>
         <title>Reference Editor</title>
+        <script type='module'>
+            import {setHeight, setBooks, setEventListeners} from "{{ asset('js/site.js') }}";
+            import {retrieveReference, retrieveReferenceType, saveReference} from '{{ asset("js/reference.js") }}';
+            window.retrieveReference = retrieveReference;
+            window.retrieveReferenceType = retrieveReferenceType;
+            window.saveReference = saveReference;
+        </script>
     </head>
 
     <body>
-        <select id='references' onchange='retrieveReference(this)'>
+        <select id='referenceTypes' onchange='retrieveReferenceType(this)'>
             <option value=''>-- Select Reference --</option>
-            <optgroup id='creeds' label='Creeds'>
-                {% for c in creeds %}
-                <option type='creed'>{{ c }}</option>
-                {% endfor %}
-            </optgroup>
-            <optgroup id='belgic' label='Belgic Confession'>
-                {% for c in belgic %}
-                <option type='bc'>{{ c }}</option>
-                {% endfor %}
-            </optgroup>
-            <optgroup id='heidelberg' label='Heidelberg Catechism'>
-                {% for c in heidelberg %}
-                <option type='hc'>{{ c }}</option>
-                {% endfor %}
-            </optgroup>
-            <optgroup id='dort' label='Canons of Dort'>
-                {% for c in dort %}
-                <option type='cd'>{{ c }}</option>
-                {% endfor %}
-            </optgroup>
-            <optgroup id='wcf' label='Westminster Confession of Faith'>
-                {% for c in wcf %}
-                <option type='wcf'>{{ c }}</option>
-                {% endfor %}
-            </optgroup>
-            <optgroup id='wsc' label='Westminster Short Catechism'>
-                {% for c in wsc %}
-                <option type='wsc'>{{ c }}</option>
-                {% endfor %}
-            </optgroup>
-            <optgroup id='wlc' label='Westminster Larger Catechism'>
-                {% for c in wlc %}
-                <option type='wlc'>{{ c }}</option>
-                {% endfor %}
-            </optgroup>
-        </select>
+            <option value='new'>-- Insert New --</option>
+            <option value='creed'>Creed</option>
+            <option value='belgic'>Belgic Confession</option>
+            <option value='hc'>Heidelberg Catechism</option>
+            <option value='cd'>Canons of Dort</option>
+            <option value='wcf'>Westminster Confession of Faith</option>
+            <option value='wsc'>Westminster Shorter Catechism</option>
+            <option value='wlc'>Westminster Larger Catechism</option>
+            <option value='agc'>Augsberg Confession</option>
+            <option value='1hc'>First Helvetic Confession</option>
+            <option value='2hc'>Second Helvetic Confession</option>
+            <option value='sd'>Savoy Declaration</option>
+            <option value='39a'>Thirty-Nine Articles</option>
+            <option value='lbc'>London Baptist Confession</option>
+        </select>&nbsp;&nbsp;
+        <select id='referenceSeries' onchange='retrieveReference(this)'>
+        </select>&nbsp;&nbsp;
+        <input type='text' name='name' id='refName' style='display:none;' />&nbsp;&nbsp;
         <button id='save' name='save' onclick='saveReference()'>Save</button>
-        <a href='/index.php/home'>Back</a><br />
+        <a href='/home'>Back</a><br />
 
         <textarea id='reference' name='reference' rows=45 cols=100></textarea>
-        <script src='/js/script.js'></script>
+        {{ encore_entry_script_tags('app') }}
     </body>
 </html>

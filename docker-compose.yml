@@ -1,8 +1,10 @@
-version: "3"
-
 services:
   sermon-notes:
     container_name: sermon-notes
-    image: ryanprather/sermon-notes:latest
+    image: gitea.rkprather.com/ryan/sermon-notes:1.1
     ports:
       - 80:80
+    volumes:
+      - ${PWD}/data:/data
+      - ${PWD}/.env:/var/www/html/.env
+    restart: unless-stopped

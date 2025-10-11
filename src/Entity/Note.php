@@ -42,6 +42,9 @@ class Note implements JsonSerializable
     #[ORM\ManyToOne(inversedBy: 'notes')]
     private ?User $user = null;
 
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $recording = null;
+
     public function getId(): ?Uuid
     {
         return $this->id;
@@ -166,12 +169,21 @@ class Note implements JsonSerializable
     {
         return "<a href='#' onclick=\"retrieveNote('{$this->id}')\">".
             $this->title.
-            "</a>";
+            "</a>&nbsp;".
+            "<a href='#' onclick=\"deleteNote('{$this->id}', this)\">".
+                "<i class='fas fa-trash-alt'></i>".
+            "</a>".
+            (
+                $this->recording ? "<br/>".
+                "<a href='{$this->recording}' target='_blank' class='recording-link'>".
+                    "<i class='fa fa-play-circle'></i>".
+                "</a>" : null
+            );
     }
 
     public function toTableRow(): string
     {
-        return "<tr>".
+        return "<tr data-id='row-{$this->id->toHex()}'>".
             "<td>{$this->toLink()}</td>".
             "<td>{$this->speaker->getName()}</td>".
             "<td>{$this->passage}</td>".
@@ -183,6 +195,7 @@ class Note implements JsonSerializable
     {
         return [
             'id' => $this->getId(),
+            'link' => $this->toLink(),
             'title' => $this->getTitle(),
             'date' => $this->getDate(),
             'passage' => $this->getPassage(),
@@ -192,5 +205,17 @@ class Note implements JsonSerializable
             'series' => $this->getSeries(),
             'user' => $this->getUser(),
         ];
+    }
+
+    public function getRecording(): ?string
+    {
+        return $this->recording;
+    }
+
+    public function setRecording(?string $recording): static
+    {
+        $this->recording = $recording;
+
+        return $this;
     }
 }
