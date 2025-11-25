@@ -10,6 +10,7 @@ RUN apt update && \
     libpng-dev \
     libjpeg-dev \
     libicu-dev \
+    libpq-dev \
     sqlite3 \
     curl \
     git \
@@ -25,7 +26,9 @@ RUN docker-php-ext-install \
     pcntl \
     bcmath \
     xml \
-    intl
+    intl \
+    pdo_mysql \
+    pdo_pgsql
 
 RUN php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');" && \
     php composer-setup.php --install-dir=/usr/local/bin --filename=composer && \
@@ -49,7 +52,6 @@ COPY data/data.db /data/data.db
 
 RUN mkdir /var/www/html/var/cache
 RUN mkdir /var/www/html/var/log
-#RUN symfony console asset-map:compile
 
 RUN chown -R 33:33 /var/www/html /data
 RUN chmod -R 755 /var/www/html /data
