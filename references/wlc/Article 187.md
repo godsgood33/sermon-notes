@@ -1,0 +1,4 @@
+# Westminster Larger Catechism
+
+## 187. How is the Lord’s prayer to be used?
+A. The Lord’s prayer is not only for direction, as a pattern, according to which we are to make other prayers; but may also be used as a prayer, so that it be done with understanding, faith, reverence, and other graces necessary to the right performance of the duty of prayer.
