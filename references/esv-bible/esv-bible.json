@@ -24525,6 +24525,7 @@
         "index": 31
     },
     "Jonah": {
+        "label": "Jonah",
         "text": {
             "1": [
                 "Now the word of the LORD came to Jonah the son of Amittai, saying,",
@@ -24587,6 +24588,7 @@
         "index": 32
     },
     "Micah": {
+        "label": "Mic",
         "text": {
             "1": [
                 "The word of the LORD that came to Micah of Moresheth in the days of Jotham, Ahaz, and Hezekiah, kings of Judah, which he saw concerning Samaria and Jerusalem.",
@@ -24712,6 +24714,7 @@
         "index": 33
     },
     "Nahum": {
+        "label": "Nah",
         "text": {
             "1": [
                 "An oracle concerning Nineveh. The book of the vision of Nahum of Elkosh.",
@@ -24771,6 +24774,7 @@
         "index": 34
     },
     "Habakkuk": {
+        "label": "Hab",
         "text": {
             "1": [
                 "The oracle that Habakkuk the prophet saw.",
@@ -24839,6 +24843,7 @@
         "index": 35
     },
     "Zephaniah": {
+        "label": "Zeph",
         "text": {
             "1": [
                 "The word of the LORD that came to Zephaniah the son of Cushi, son of Gedaliah, son of Amariah, son of Hezekiah, in the days of Josiah the son of Amon, king of Judah.",
@@ -24904,6 +24909,7 @@
         "index": 36
     },
     "Haggai": {
+        "label": "Hag",
         "text": {
             "1": [
                 "In the second year of Darius the king, in the sixth month, on the first day of the month, the word of the LORD came by the hand of Haggai the prophet to Zerubbabel the son of Shealtiel, governor of Judah, and to Joshua the son of Jehozadak, the high priest:",
@@ -24952,6 +24958,7 @@
         "index": 37
     },
     "Zechariah": {
+        "label": "Zech",
         "text": {
             "1": [
                 "In the eighth month, in the second year of Darius, the word of the LORD came to the prophet Zechariah, the son of Berechiah, son of Iddo, saying,",
@@ -25197,6 +25204,7 @@
         "index": 38
     },
     "Malachi": {
+        "label": "Mal",
         "text": {
             "1": [
                 "The oracle of the word of the LORD to Israel by Malachi.",
@@ -25258,6 +25266,7 @@
         "index": 39
     },
     "Matthew": {
+        "label": "Matt",
         "text": {
             "1": [
                 "The book of the genealogy of Jesus Christ, the son of David, the son of Abraham.",
@@ -26387,6 +26396,7 @@
         "index": 40
     },
     "Mark": {
+        "label": "Mark",
         "text": {
             "1": [
                 "The beginning of the gospel of Jesus Christ, the Son of God.",
@@ -27098,6 +27108,7 @@
         "index": 41
     },
     "Luke": {
+        "label": "Luke",
         "text": {
             "1": [
                 "Inasmuch as many have undertaken to compile a narrative of the things that have been accomplished among us,",
@@ -28301,6 +28312,7 @@
         "index": 42
     },
     "John": {
+        "label": "John",
         "text": {
             "1": [
                 "In the beginning was the Word, and the Word was with God, and the Word was God.",
@@ -29227,6 +29239,7 @@
         "index": 43
     },
     "Acts": {
+        "label": "Acts",
         "text": {
             "1": [
                 "In the first book, O Theophilus, I have dealt with all that Jesus began to do and teach,",
@@ -30292,6 +30305,7 @@
         "index": 44
     },
     "Romans": {
+        "label": "Rom",
         "text": {
             "1": [
                 "Paul, a servant of Christ Jesus, called to be an apostle, set apart for the gospel of God,",
@@ -30762,6 +30776,7 @@
         "index": 45
     },
     "1Corinthians": {
+        "label": "1Cor",
         "text": {
             "1": [
                 "Paul, called by the will of God to be an apostle of Christ Jesus, and our brother Sosthenes,",
@@ -31236,6 +31251,7 @@
         "index": 46
     },
     "2Corinthians": {
+        "label": "2Cor",
         "text": {
             "1": [
                 "Paul, an apostle of Christ Jesus by the will of God, and Timothy our brother, To the church of God that is at Corinth, with all the saints who are in the whole of Achaia:",
@@ -31525,6 +31541,7 @@
         "index": 47
     },
     "Galatians": {
+        "label": "Gal",
         "text": {
             "1": [
                 "Paul, an apostle\u2014not from men nor through man, but through Jesus Christ and God the Father, who raised him from the dead\u2014",
@@ -31692,6 +31709,7 @@
         "index": 48
     },
     "Ephesians": {
+        "label": "Eph",
         "text": {
             "1": [
                 "Paul, an apostle of Christ Jesus by the will of God, To the saints who are in Ephesus, and are faithful in Christ Jesus:",
@@ -31865,6 +31883,7 @@
         "index": 49
     },
     "Philippians": {
+        "label": "Phil",
         "text": {
             "1": [
                 "Paul and Timothy, servants of Christ Jesus, To all the saints in Christ Jesus who are at Philippi, with the overseers and deacons:",
@@ -31983,6 +32002,7 @@
         "index": 50
     },
     "Colossians": {
+        "label": "Col",
         "text": {
             "1": [
                 "Paul, an apostle of Christ Jesus by the will of God, and Timothy our brother,",
@@ -32092,6 +32112,7 @@
         "index": 51
     },
     "1Thessalonians": {
+        "label": "1Th",
         "text": {
             "1": [
                 "Paul, Silvanus, and Timothy, To the church of the Thessalonians in God the Father and the Lord Jesus Christ: Grace to you and peace.",
@@ -32197,6 +32218,7 @@
         "index": 52
     },
     "2Thessalonians": {
+        "label": "2Th",
         "text": {
             "1": [
                 "Paul, Silvanus, and Timothy, To the church of the Thessalonians in God our Father and the Lord Jesus Christ:",
@@ -32256,6 +32278,7 @@
         "index": 53
     },
     "1Timothy": {
+        "label": "1Tim",
         "text": {
             "1": [
                 "Paul, an apostle of Christ Jesus by command of God our Savior and of Christ Jesus our hope,",
@@ -32387,6 +32410,7 @@
         "index": 54
     },
     "2Timothy": {
+        "label": "2Tim",
         "text": {
             "1": [
                 "Paul, an apostle of Christ Jesus by the will of God according to the promise of the life that is in Christ Jesus,",
@@ -32484,6 +32508,7 @@
         "index": 55
     },
     "Titus": {
+        "label": "Titus",
         "text": {
             "1": [
                 "Paul, a servant of God and an apostle of Jesus Christ, for the sake of the faith of God\u2019s elect and their knowledge of the truth, which accords with godliness,",
@@ -32542,6 +32567,7 @@
         "index": 56
     },
     "Philemon": {
+        "label": "Phm",
         "text": {
             "1": [
                 "Paul, a prisoner for Christ Jesus, and Timothy our brother, To Philemon our beloved fellow worker "
@@ -32551,6 +32577,7 @@
         "index": 57
     },
     "Hebrews": {
+        "label": "Heb",
         "text": {
             "1": [
                 "Long ago, at many times and in many ways, God spoke to our fathers by the prophets,",
@@ -32886,6 +32913,7 @@
         "index": 58
     },
     "James": {
+        "label": "James",
         "text": {
             "1": [
                 "James, a servant of God and of the Lord Jesus Christ, To the twelve tribes in the Dispersion: Greetings.",
@@ -33010,6 +33038,7 @@
         "index": 59
     },
     "1Peter": {
+        "label": "1Pet",
         "text": {
             "1": [
                 "Peter, an apostle of Jesus Christ, To those who are elect exiles of the Dispersion in Pontus, Galatia, Cappadocia, Asia, and Bithynia,",
@@ -33131,6 +33160,7 @@
         "index": 60
     },
     "2Peter": {
+        "label": "2Pet",
         "text": {
             "1": [
                 "Simeon Peter, a servant and apostle of Jesus Christ, To those who have obtained a faith of equal standing with ours by the righteousness of our God and Savior Jesus Christ:",
@@ -33204,6 +33234,7 @@
         "index": 61
     },
     "1John": {
+        "label": "1Jn",
         "text": {
             "1": [
                 "That which was from the beginning, which we have heard, which we have seen with our eyes, which we looked upon and have touched with our hands, concerning the word of life\u2014",
@@ -33324,6 +33355,7 @@
         "index": 62
     },
     "2John": {
+        "label": "2Jn",
         "text": {
             "1": [
                 "The elder to the elect lady and her children, whom I love in truth, and not only I, but also all who know the truth, "
@@ -33333,6 +33365,7 @@
         "index": 63
     },
     "3John": {
+        "label": "3Jn",
         "text": {
             "1": [
                 "The elder to the beloved Gaius, whom I love in truth. "
@@ -33342,6 +33375,7 @@
         "index": 64
     },
     "Jude": {
+        "label": "Jude",
         "text": {
             "1": [
                 "Jude, a servant of Jesus Christ and brother of James, To those who are called, beloved in God the Father and kept for Jesus Christ: "
@@ -33351,6 +33385,7 @@
         "index": 65
     },
     "Revelation": {
+        "label": "Rel",
         "text": {
             "1": [
                 "The revelation of Jesus Christ, which God gave him to show to his servants the things that must soon take place. He made it known by sending his angel to his servant John,",
