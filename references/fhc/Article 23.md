@@ -1,0 +1,10 @@
+# First Hevetic Confession
+Article 23 - Eucharist
+But the mystical supper, is that which the Lord truly offers his body and blood, that is, himself to his own, so that he may live more and more in them, and they in him. Not that the bread and the wine, and the body and blood of the Lord, are united into one nature: neither locally included in them, nor by any carnal presence established. But the bread and wine are symbols from the Lord’s institution, to which the true communion of his body and blood, and is presented by the Lord himself through the ministry of the church, not as food for the perishable stomach, but as food for eternal life.
+
+[Matthew 26](/get-passage/Matthew+26); [John 6:14](/get-passage/John+6:14); [1 Corinthians 10](/get-passage/1+Corinthians+10).
+
+
+This is why we often use this sacred food, because by this warning we look at the death and blood of the crucified, with the eyes of faith, and our salvation, not without a taste of heavenly life, and indeed with a sense of eternal life, meditating on this spiritual, life-giving and intimate food, we are refreshed with indescribable sweetness, and we rejoice with unspeakable joy, because of the life we have found, and with all our strength, we pour out thanksgiving for the wonderful favour of Christ towards us.
+
+Thus, it is greatly undeserved that some think we give too little to the sacred symbols. For these are holy things to be venerated, and, as it were, instituted by and received from the high priest Christ, in the manner we have said presenting the things signified, bearing witness to the thing accomplished, representing things so arduous, and by a wonderful analogy of the things signified, bringing the clearest light to these mysteries. To this end they themselves supply the aid and help of the faith, and finally, in turn, they bind us, as much as a sacred oath would, to the head of Christ and the church. This is how reverently we feel about these sacred symbols. But truly we ascribe strength and power to him who gives life and sanctifies forever, who is life, to whom be praise forever and ever. Amen.

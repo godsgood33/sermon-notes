@@ -1,0 +1,5 @@
+# First Hevetic Confession
+Article 21 - The Power and Efficacy of the Sacraments
+There are two signs [in the church of Christ] which are called sacraments: baptism and the eucharist. These symbols of mysterious things are not bare signs, but consist of signs and the things signified at the same time. For in baptism water is a sign, but the actual thing is regeneration and adoption into the people of God. In the eucharist the bread and wine are the signs, but the thing is the communion of the body of the Lord, salvation won, and the remission of sins. And these things are perceived by the spirit by faith, just as the body receives these signs with the mouth. For the whole fruit of the sacraments is in the things themselves.
+
+Wherefore we assert that the sacraments are not only distinguishing marks of Christian congregation, but also symbols of divine grace, by which the ministers, to the Lord, cooperate for that end which he promises and brings about, so nevertheless, as has been said of the ministry of the word, that all saving power is ascribed to the Lord alone.

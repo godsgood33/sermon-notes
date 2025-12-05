@@ -1,0 +1,5 @@
+# First Hevetic Confession
+Article 29 - A declaration or witnessing of our mind
+It is not our mind here to prescribe by these brief chapters a certain rule of the Faith to all Churches and congregations, for we know no other rule of faith but the Holy Scripture. Therefore, we are in accordance with those who agree with these things, whether or not they use another manner of speaking or a Confession different and apart to this document in words. Instead, the matter should be considered, rather than the words. Therefore, we make this free for all men to use their own manner of speech, as they shall perceive most profitable for their churches and we shall use the same liberty. And if any man will attempt to corrupt the true meaning of this, our Confession, we shall give both a confession and a defense of the principle and truth.
+
+It was our pleasure to use these words at this present time, that we might declare our opinion in our religion and worshiping of God.
