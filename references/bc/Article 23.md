@@ -1,0 +1,8 @@
+# Belgic Confession
+## Article 23: The Justification of Sinners
+
+We believe that our blessedness lies in the forgiveness of our sins because of Jesus Christ, and that in it our righteousness before God is contained, as David and Paul teach us when they declare that man blessed to whom God grants righteousness apart from works.<sup>55</sup> And the same apostle says that we are justified “freely” or “by grace” through redemption in Jesus Christ.<sup>56</sup> And therefore we cling to this foundation, which is firm forever, giving all glory to God, humbling ourselves, and recognizing ourselves as we are; not claiming a thing for ourselves or our merits and leaning and resting only on the obedience of Christ crucified, which is ours when we believe in him. That is enough to cover all our sins and to make us confident, freeing the conscience from the fear, dread, and terror of God’s approach, without doing what our first father, Adam, did, who trembled as he tried to cover himself with fig leaves. In fact, if we had to appear before God relying—no matter how little—on ourselves or some other creature, then, alas, we would be swallowed up. Therefore everyone must say with David: “Lord, do not enter into judgment with your servants, for before you no living person shall be justified.”<sup>57</sup>
+
+<sup>55</sup>[Ps. 32:1](/get-passage/Psalms+32:1); [Rom. 4:6](/get-passage/Romans+4:6)
+<sup>56</sup>[Rom. 3:24](/get-passage/Romans+3:24)
+<sup>57</sup>[Ps. 143:2](/get-passage/Psalms+143:2)
