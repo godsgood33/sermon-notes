@@ -1,0 +1,5 @@
+# The First Main Point of Doctrine
+## Divine Election and Reprobation
+### Article 15: Reprobation
+
+Moreover, Holy Scripture most especially highlights this eternal and undeserved grace of our election and brings it out more clearly for us, in that it further bears witness that not all people have been chosen but that some have not been chosen or have been passed by in God’s eternal election—those, that is, concerning whom God, on the basis of his entirely free, most just, irreproachable, and unchangeable good pleasure, made the following decision: to leave them in the common misery into which, by their own fault, they have plunged themselves; not to grant them saving faith and the grace of conversion; but finally to condemn and eternally punish them (having been left in their own ways and under his just judgment), not only for their unbelief but also for all their other sins, in order to display his justice. And this is the decision of reprobation, which does not at all make God the author of sin (a blasphemous thought!) but rather its fearful, irreproachable, just judge and avenger.

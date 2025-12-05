@@ -1,0 +1,5 @@
+# The Third and Fourth Main Points of Doctrine
+## Human Corruption, Conversion to God, and the Way It Occurs
+### Article 7: God’s Freedom in Revealing the Gospel
+
+In the Old Testament, God revealed this secret of his will to a small number; in the New Testament (now without any distinction between peoples) he discloses it to a large number. The reason for this difference must not be ascribed to the greater worth of one nation over another, or to a better use of the light of nature, but to the free good pleasure and undeserved love of God. Therefore, those who receive so much grace, beyond and in spite of all they deserve, ought to acknowledge it with humble and thankful hearts; on the other hand, with the apostle they ought to adore (but certainly not inquisitively search into) the severity and justice of God’s judgments on the others, who do not receive this grace.

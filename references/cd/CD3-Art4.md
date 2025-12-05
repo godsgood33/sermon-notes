@@ -1,0 +1,5 @@
+# The Third and Fourth Main Points of Doctrine
+## Human Corruption, Conversion to God, and the Way It Occurs
+### Article 4: The Inadequacy of the Light of Nature
+
+There is, to be sure, a certain light of nature remaining in man after the fall, by virtue of which he retains some notions about God, natural things, and the difference between what is moral and immoral, and demonstrates a certain eagerness for virtue and for good outward behavior. But this light of nature is far from enabling man to come to a saving knowledge of God and conversion to him—so far, in fact, that man does not use it rightly even in matters of nature and society. Instead, in various ways he completely distorts this light, whatever its precise character, and suppresses it in unrighteousness. In doing so he renders himself without excuse before God.
