@@ -1,0 +1,7 @@
+# Savoy Declaration
+## Chapter 17 - Of The Perseverance of The Saints
+They whom God hath accepted in his Beloved, effectually called and sanctified by his Spirit, can neither totally nor finally fall away from the state of grace; but shall certainly persevere therein to the end, and be eternally saved.
+
+This perseverance of the saints depends not upon their own free will, but upon the immutability of the decree of election; from the free and unchangeable love of God the Father; upon the efficacy of the merit and intercession of Jesus Christ, and union with him; the oath of God; the abiding of his Spirit; and of the seed of God within them; and the nature of the covenant of grace; from all which ariseth also the certainty and infallibility thereof.
+
+And though they may, through the temptation of Satan, and of the world, the prevalency of corruption remaining in them, and the neglect of the means of their preservation, fall into grievous sins; and for a time continue therein, whereby they incur God’s displeasure, and grieve his Holy Spirit; come to have their graces and comforts impaired; have their hearts hardened, and their consciences wounded; hurt and scandalize others, and bring temporal judgments upon themselves; yet they are and shall be kept by the power of God through faith unto salvation.

@@ -1,0 +1,7 @@
+# Savoy Declaration
+## Chapter 14 - Of Saving Faith
+The grace of faith, whereby the elect are enabled to believe to the saving of their souls, is the work of the Spirit of Christ in their hearts, and is ordinarily wrought by the ministry of the Word; by which also, and by the administration of the seals, prayer, and other means, it is increased and strengthened.
+
+By this faith a Christian believeth to be true whatsoever is revealed in the Word, for the authority of God himself speaking therein, and acteth differently upon that which each particular passage thereof containeth; yielding obedience to the commands, trembling at the threatenings, and embracing the promises of God for this life, and that which is to come. But the principal acts of saving faith are, accepting, receiving, and resting upon Christ alone, for justification, sanctification, and eternal life, by virtue of the covenant of grace.
+
+This faith, although it be different in degrees, and may be weak or strong yet it is in the least degree of it different in the kind or nature of it (as is all other saving grace) from the faith and common grace of temporary believers; and therefore, though it may be many times assailed and weakened, yet it gets the victory, growing up in many to the attainment of a full assurance through Christ, who is both the author and finisher of our faith.

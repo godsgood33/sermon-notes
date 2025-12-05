@@ -1,0 +1,3 @@
+### 23. Q. What are these articles?
+
+**A**. I believe in God, the Father Almighty, Creator of heaven and earth. I believe in Jesus Christ, his only begotten Son, our Lord, who was conceived by the Holy Spirit, born of the virgin Mary; suffered under Pontius Pilate, was crucified, dead, and buried; he descended into hell; the third day he rose again from the dead; he ascended to heaven, and sits at the right hand of God the Father Almighty; from there he will come to judge the living and the dead. I believe in the Holy Spirit; the holy catholic church; the communion of saints; the forgiveness of sins; the resurrection of the body; and the life everlasting. Amen.

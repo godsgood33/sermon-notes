@@ -1,0 +1,5 @@
+# The First Main Point of Doctrine
+## Divine Election and Reprobation
+### Article 18: The Proper Attitude toward Election and Reprobation
+
+To those who complain about this grace of an undeserved election and about the severity of a just reprobation, we reply with the words of the apostle, “Who are you, O man, to talk back to God?” ([Rom. 9:20](/get-passage/Romans+9:20)), and with the words of our Savior, “Have I no right to do what I want with my own?” ([Matt. 20:15](/get-passage/Matthew+20:15)). We, however, with reverent adoration of these secret things, cry out with the apostle: “Oh, the depths of the riches both of the wisdom and the knowledge of God! How unsearchable are his judgments, and his ways beyond tracing out! For who has known the mind of the Lord? Or who has been his counselor? Or who has first given to God, that God should repay him? For from him and through him and to him are all things. To him be the glory forever! Amen” ([Rom. 11:33–36](/get-passage/Romans+11:33-36)).

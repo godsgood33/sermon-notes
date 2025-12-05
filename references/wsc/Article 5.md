@@ -1,0 +1,4 @@
+# Westminster Short Catechism
+
+## 5. Are there more Gods than one?
+A. There is but one only, the living and true God.

@@ -1,0 +1,5 @@
+# The Third and Fourth Main Points of Doctrine
+## Human Corruption, Conversion to God, and the Way It Occurs
+### Article 11: The Holy Spirit’s Work in Conversion
+
+Moreover, when God carries out this good pleasure in his chosen ones, or works true conversion in them, he not only sees to it that the gospel is proclaimed to them outwardly, and enlightens their minds powerfully by the Holy Spirit so that they may rightly understand and discern the things of the Spirit of God, but, by the effective operation of the same regenerating Spirit, he also penetrates into the inmost being of man, opens the closed heart, softens the hard heart, and circumcises the heart that is uncircumcised. He infuses new qualities into the will, making the dead will alive, the evil one good, the unwilling one willing, and the stubborn one compliant; he activates and strengthens the will so that, like a good tree, it may be enabled to produce the fruits of good deeds.
