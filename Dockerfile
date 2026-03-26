@@ -15,7 +15,6 @@ RUN apt update && \
     curl \
     git \
     cron \
-    logrotate \
     nano
 
 RUN service start cron
@@ -50,16 +49,6 @@ RUN mv 000-default.conf /etc/apache2/sites-available/
 
 RUN echo "20 1 * * 6 root cd /var/www/html && /usr/local/bin/php bin/console app:get-audio > /var/log/sermon-notes.log 2>&1" > /etc/cron.d/get-audio
 RUN chmod 644 /etc/cron.d/get-audio
-
-RUN echo "/var/log/sermon-notes.log {
-    monthly
-    rotate 12
-    compress
-    delaycompress
-    missingok
-    notifempty
-    create 644 root root
-}" > /etc/logrotate.d/sermon-notes
 
 RUN COMPOSER_ALLOW_SUPERUSER=1 composer install --no-scripts --no-dev --optimize-autoloader
 RUN /usr/local/bin/php bin/console asset-map:compile
