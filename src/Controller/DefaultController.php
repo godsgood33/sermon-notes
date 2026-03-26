@@ -133,6 +133,7 @@ class DefaultController extends AbstractController
         if (isset($classes[$step])) {
             $class = explode("\\", $classes[$step]);
             $className = end($class);
+
             $func = "transfer{$className}Table";
 
             if (method_exists($service, $func)) {
@@ -145,10 +146,10 @@ class DefaultController extends AbstractController
                 }
 
                 $progress = round((($step+1) / $totalClasses) * 100);
-                $nextStep = ($step + 1 < $totalClasses) ? ($step + 1) : 'summary';
+                $nextStep = (($step + 1) < $totalClasses) ? ($step + 1) : 'summary';
 
                 return $this->render('default/transfer_progress.html.twig', [
-                    'current' => $className,
+                    'current' => (isset($classes[$step+1]) ? end(explode("\\", $classes[$step+1])) : 'summary'),
                     'progress' => $progress,
                     'next_step' => $nextStep,
                 ]);
