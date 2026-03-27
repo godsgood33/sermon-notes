@@ -57,7 +57,7 @@ RUN crontab /etc/cron.d/get-audio
 RUN COMPOSER_ALLOW_SUPERUSER=1 composer install --no-scripts --no-dev --optimize-autoloader
 RUN mkdir /data
 
-RUN mkdir -p /var/www/html/var/cache
+RUN mkdir -p /var/www/html/var/cache/prod
 RUN mkdir -p /var/www/html/var/log
 
 RUN chown -R 33:33 /var/www/html /data
